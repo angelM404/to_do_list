@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
+    <link rel="shortcut icon" href="icone.ico" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+    <title>To-Do List</title>
+</head>
+<body>
+    <div class="container">
+        <header class="main-header">
+            <img src="logo.png" alt="Logo do site" class="logo-image">
+            <h1>To-Do List</h1>
+        </header>
+    </div>
+
+    <div>
+        <input type="text" id="titulo" placeholder="Título da tarefa">
+        <input type="text" id="descricao" placeholder="Descrição (opcional)">
+
+        <select id="prioridade">
+            <option value="baixa">Baixa</option>
+            <option value="media">Média</option>
+            <option value="alta">Alta</option>
+        </select>
+
+        <button id="adicionar-editar-btn" onclick="manipularTarefa()">Adicionar</button>
+    </div>
+
+    <div class="filtros">
+        <button onclick="filtrarTarefas('todas')">Todas</button>
+        <button onclick="filtrarTarefas('pendente')">Pendentes</button>
+        <button onclick="filtrarTarefas('concluida')">Concluídas</button>
+        <button onclick="exportarTxt()">Exportar TXT</button>
+        <button onclick="exportarPdf()">Exportar PDF</button>
+    </div>
+    
+
+    <ul id="lista-tarefas"></ul>
+
+    <script src="script.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</body>
+</html>
